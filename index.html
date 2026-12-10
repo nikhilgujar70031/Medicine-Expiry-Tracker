@@ -11,18 +11,42 @@
 </head>
 <body>
     <main id="loginPage" class="login-page">
+        <section class="auth-showcase" aria-label="Medicine tracking made simple">
+            <div class="showcase-brand"><span class="brand-mark">+</span><span>Medi<span>Track</span></span></div>
+            <div class="showcase-copy">
+                <p class="eyebrow">A LITTLE MORE PEACE OF MIND</p>
+                <h2>Your medicine cabinet,<br>in good hands.</h2>
+                <p>Keep every dose accounted for and every expiry date in sight. A clearer picture of your inventory starts here.</p>
+                <div class="showcase-points">
+                    <span><i></i> Know what you have</span>
+                    <span><i></i> Catch dates before they pass</span>
+                </div>
+            </div>
+            <div class="showcase-art" aria-hidden="true">
+                <div class="art-orbit orbit-one"></div>
+                <div class="art-orbit orbit-two"></div>
+                <div class="art-capsule"><span></span></div>
+                <div class="art-leaf leaf-one"></div>
+                <div class="art-leaf leaf-two"></div>
+                <div class="art-note"><span class="note-dot"></span><div><strong>Stay ahead</strong><small>Your stock, at a glance</small></div><b>↗</b></div>
+            </div>
+            <p class="showcase-footnote">A calmer way to care for your inventory.</p>
+        </section>
         <section id="createAccountCard" class="login-card">
             <div class="brand-mark">+</div>
             <p class="eyebrow">FIRST-TIME SETUP</p>
             <h1>Create your account</h1>
-            <p class="login-intro">Set up your account to start tracking your medicine inventory.</p>
+            <p class="login-intro">Choose your account type and keep medicine records organized.</p>
             <form id="createAccountForm">
+                <label for="createAccountRole">Account type</label>
+                <select id="createAccountRole" required><option value="pharmacist">Pharmacist</option><option value="public">General Public</option></select>
+                <div id="pharmacistInviteField"><label for="pharmacistInviteCode">Pharmacist invite code</label><input id="pharmacistInviteCode" type="password" autocomplete="off" placeholder="Provided by your administrator"><small class="field-hint">Pharmacist access requires an administrator invite.</small></div>
                 <label for="createAccountEmail">Email or username</label>
                 <input id="createAccountEmail" type="text" placeholder="you@example.com" autocomplete="username" required>
                 <label for="createAccountPassword">Password</label>
-                <input id="createAccountPassword" type="password" placeholder="Create a password" autocomplete="new-password" required>
+                <div class="password-wrap"><input id="createAccountPassword" type="password" placeholder="Create a password" autocomplete="new-password" minlength="8" required><button id="toggleCreatePassword" class="password-toggle" type="button">Show</button></div>
                 <label for="confirmAccountPassword">Confirm password</label>
-                <input id="confirmAccountPassword" type="password" placeholder="Re-enter your password" autocomplete="new-password" required>
+                <div class="password-wrap"><input id="confirmAccountPassword" type="password" placeholder="Re-enter your password" autocomplete="new-password" minlength="8" required><button id="toggleConfirmPassword" class="password-toggle" type="button">Show</button></div>
                 <button class="primary-button login-button" type="submit">Create account</button>
                 <p id="createAccountMessage" class="form-message" role="alert"></p>
             </form>
@@ -32,8 +56,10 @@
             <div class="brand-mark">+</div>
             <p class="eyebrow">MEDICINE MANAGEMENT</p>
             <h1>Medicine Expiry Tracker</h1>
-            <p class="login-intro">Track your medicine stock and expiry dates in one place.</p>
+            <p class="login-intro">Choose your sign-in type to open your medicine space.</p>
             <form id="loginForm">
+                <label for="loginRole">Login as</label>
+                <select id="loginRole" required><option value="pharmacist">Pharmacist</option><option value="public">General Public</option></select>
                 <label for="loginEmail">Email or username</label>
                 <input id="loginEmail" type="text" placeholder="you@example.com" autocomplete="username" required>
                 <label for="loginPassword">Password</label>
@@ -43,41 +69,101 @@
                 <p id="loginMessage" class="form-message" role="alert"></p>
             </form>
             <p class="account-switch">Need an account? <button id="showCreateAccountButton" class="text-button" type="button">Create one</button></p>
+            <p class="security-note">Demo note: static mode stores data in this browser and is not secure authentication. Run the Python server for server-side accounts and data separation.</p>
         </section>
     </main>
 
     <main id="dashboardPage" class="hidden">
-        <nav class="top-navbar">
+        <nav class="top-navbar" aria-label="Main navigation">
             <a class="brand" href="#dashboard"><span class="brand-mark small">+</span> Medicine Expiry Tracker</a>
             <div class="nav-links">
-                <button class="nav-item active" data-view="dashboard">Dashboard</button>
+                <button class="nav-item active" data-view="overview">Overview</button>
                 <button class="nav-item" data-view="medicines">Medicines</button>
-                <button class="nav-item" data-action="add">Add Medicine</button>
+                <button class="nav-item" data-view="calendar">Expiry Calendar</button>
+                <button class="nav-item" data-view="history">History</button>
+                <button class="nav-item pharmacist-only" data-view="reports">Reports</button>
+                <button class="nav-item" data-action="add">+ Add Medicine</button>
                 <button id="logoutButton" class="nav-item">Logout</button>
             </div>
         </nav>
 
         <section class="dashboard-content">
             <header class="dashboard-header">
-                <div><p class="eyebrow">DASHBOARD</p><h2>Welcome to Medicine Expiry Tracker</h2><p>Keep your medicine inventory organised and up to date.</p></div>
+                <div><p class="eyebrow" id="dashboardEyebrow">YOUR OVERVIEW</p><h2 id="dashboardTitle">Good to see you.</h2><p id="dashboardSubtitle">Here’s what’s happening with your medicine inventory.</p></div>
                 <div class="user-area"><span id="profileInitial" class="avatar">U</span><strong id="profileName">User</strong></div>
             </header>
-            <section class="welcome-section"><div><h1>Manage your medicines easily</h1><p>Check expiry dates, quantities, and medicine status at a glance.</p></div><button id="openAddMedicine" class="primary-button">+ Add Medicine</button></section>
+            <section id="overviewView" class="dashboard-view">
+            <section class="welcome-section"><div><p class="welcome-kicker" id="welcomeKicker">INVENTORY, MADE SIMPLE</p><h1 id="welcomeTitle">Your medicines, all in one place.</h1><p id="welcomeDescription">Keep quantities up to date and expiry dates in check.</p></div><button id="openAddMedicine" class="primary-button">+ Add Medicine</button></section>
             <section class="summary-grid" aria-label="Medicine summary">
-                <article class="summary-card"><span class="card-icon blue">#</span><div><span>Total Medicines</span><strong id="totalCount">0</strong></div></article>
+                <article class="summary-card"><span class="card-icon blue">+</span><div><span>Total Medicines</span><strong id="totalCount">0</strong></div></article>
+                <article class="summary-card pharmacist-only"><span class="card-icon teal">Q</span><div><span>Total Stock Quantity</span><strong id="stockCount">0</strong></div></article>
+                <article class="summary-card pharmacist-only"><span class="card-icon blue">₹</span><div><span>Total Stock Value</span><strong id="totalStockValue">₹0.00</strong></div></article>
+                <article class="summary-card pharmacist-only"><span class="card-icon orange">~</span><div><span>Estimated Potential Waste Value</span><strong id="potentialWasteValue">₹0.00</strong></div></article>
+                <article class="summary-card pharmacist-only"><span class="card-icon red">!</span><div><span>Batches Approaching Expiry</span><strong id="approachingBatchCount">0</strong></div></article>
                 <article class="summary-card"><span class="card-icon green">Safe</span><div><span>Safe</span><strong id="safeCount">0</strong></div></article>
                 <article class="summary-card"><span class="card-icon orange">!</span><div><span>Expiring Soon</span><strong id="soonCount">0</strong></div></article>
                 <article class="summary-card"><span class="card-icon red">X</span><div><span>Expired</span><strong id="expiredCount">0</strong></div></article>
             </section>
-            <section id="lowStockAlert" class="low-stock-alert" role="status" aria-live="polite" hidden><span class="low-stock-alert-icon">!</span><div><strong>Low stock alert</strong><p id="lowStockMessage"></p></div></section>
+            <section id="lowStockAlert" class="low-stock-alert pharmacist-only" role="status" aria-live="polite" hidden><span class="low-stock-alert-icon">!</span><div><strong>Low stock alert</strong><p id="lowStockMessage"></p></div></section>
+            <section class="risk-summary pharmacist-only"><div><p class="eyebrow">EXPIRY EXPOSURE</p><h2>Potential stock loss</h2><p>Units in stock with an expiry date within the next 30 days.</p></div><strong id="riskCount">0 units</strong></section>
+            <section class="inventory-section overview-list"><div class="section-heading"><div><h2>Upcoming expiries</h2><p>Your next dates to review.</p></div><button class="text-button" data-view="medicines" type="button">View all medicines</button></div><div id="upcomingList" class="upcoming-list"></div></section>
+            </section>
+
+            <section id="medicinesView" class="dashboard-view hidden">
             <section class="inventory-section">
                 <div class="section-heading"><div><h2>Medicine List</h2><p>Search or filter your saved medicines.</p></div><div class="list-controls"><label class="search-box" for="searchInput"><span>Search</span><input id="searchInput" type="search" placeholder="Name or batch number"></label><select id="statusFilter" aria-label="Filter medicines by status"><option value="All">All</option><option value="Safe">Safe</option><option value="Expiring Soon">Expiring Soon</option><option value="Expired">Expired</option><option value="Low Stock">Low Stock</option></select></div></div>
                 <div id="medicineList" class="medicine-table-wrap"></div>
             </section>
+            </section>
+
+            <section id="calendarView" class="dashboard-view hidden inventory-section">
+                <div class="section-heading"><div><h2>Expiry Calendar</h2><p>Medicines grouped by expiry date.</p></div><div class="calendar-controls"><button id="previousMonth" class="icon-button" type="button" aria-label="Previous month">‹</button><strong id="calendarMonth"></strong><button id="nextMonth" class="icon-button" type="button" aria-label="Next month">›</button></div></div>
+                <div id="expiryCalendar" class="calendar-grid"></div>
+            </section>
+
+            <section id="historyView" class="dashboard-view hidden inventory-section">
+                <div class="section-heading"><div><h2>Inventory History</h2><p>Recent changes to your medicine records.</p></div></div>
+                <div id="historyList" class="history-list"></div>
+            </section>
+
+            <section id="reportsView" class="dashboard-view hidden inventory-section">
+                <div class="section-heading"><div><h2>Stock Report</h2><p>Current stock split by expiry status and quantity.</p></div><button id="downloadReport" class="secondary-button" type="button">Download CSV</button></div>
+                <div id="stockReport" class="stock-report"></div>
+                <section class="waste-report-section pharmacist-only" aria-labelledby="wasteReportTitle">
+                    <div class="section-heading"><div><h2 id="wasteReportTitle">Estimated Medicine Waste Report</h2><p>Potential loss estimates only; these are not confirmed waste.</p></div></div>
+                    <div class="report-filters">
+                        <label for="reportExpiryFrom">Expiry from <input id="reportExpiryFrom" type="date"></label>
+                        <label for="reportExpiryTo">Expiry to <input id="reportExpiryTo" type="date"></label>
+                    </div>
+                    <div class="waste-report-totals" aria-live="polite">
+                        <span>Filtered stock value <strong id="filteredStockValue">₹0.00</strong></span>
+                        <span>Estimated potential waste <strong id="filteredWasteValue">₹0.00</strong></span>
+                    </div>
+                    <div id="wasteReport" class="waste-report-table-wrap"></div>
+                </section>
+            </section>
         </section>
     </main>
 
-    <dialog id="medicineDialog" class="medicine-dialog"><div class="dialog-heading"><div><p class="eyebrow">INVENTORY</p><h2>Add a medicine</h2><p>Enter the details to keep your stock up to date.</p></div><button id="closeDialog" class="icon-button" type="button" aria-label="Close">×</button></div><form id="medicineForm"><div class="form-grid"><div><label for="medicineName">Medicine Name</label><input type="text" id="medicineName" placeholder="e.g. Paracetamol" required></div><div><label for="batchNumber">Batch Number</label><input type="text" id="batchNumber" placeholder="e.g. BT-2048" required></div><div><label for="manufacturingDate">Manufacturing Date</label><input type="date" id="manufacturingDate" required></div><fieldset class="date-type-field"><legend>Date type</legend><div class="date-type-options"><label><input type="radio" name="expiryType" value="expiry" checked>Exact expiry date</label><label><input type="radio" name="expiryType" value="best_before">Best before</label></div></fieldset><div id="shelfLifeField" hidden><label for="shelfLifeYears">Shelf Life (years)</label><input type="number" id="shelfLifeYears" min="1" step="1" placeholder="Enter years"></div><div id="expiryDateField"><label for="expiryDate">Exact expiry date</label><input type="date" id="expiryDate" required></div><div><label for="quantity">Quantity</label><input type="number" id="quantity" min="1" placeholder="0" required></div></div><button id="addMedicine" class="primary-button" type="submit">Save Medicine</button></form></dialog>
+    <dialog id="medicineDialog" class="medicine-dialog">
+        <div class="dialog-heading"><div><p class="eyebrow">MEDICINE RECORD</p><h2 id="medicineDialogTitle">Add a medicine</h2><p id="medicineDialogIntro">Enter the details to keep your stock up to date.</p></div><button id="closeDialog" class="icon-button" type="button" aria-label="Close">×</button></div>
+        <form id="medicineForm">
+            <div class="form-grid">
+                <div><label for="medicineName">Medicine Name</label><input type="text" id="medicineName" placeholder="e.g. Paracetamol" required></div>
+                <div class="pharmacist-field"><label for="batchNumber">Batch Number</label><input type="text" id="batchNumber" placeholder="e.g. BT-2048" required></div>
+                <div id="manufacturingDateField" class="pharmacist-field"><label for="manufacturingDate">Manufacturing Date</label><input type="date" id="manufacturingDate" required></div>
+                <fieldset class="date-type-field"><legend>Date type</legend><div class="date-type-options"><label><input type="radio" name="expiryType" value="expiry" checked>Exact expiry date</label><label><input type="radio" name="expiryType" value="best_before">Best before</label></div></fieldset>
+                <div id="shelfLifeField" hidden><label for="shelfLifeDuration">Shelf Life</label><div class="shelf-life-input"><input type="number" id="shelfLifeDuration" min="1" step="1" placeholder="Enter amount"><select id="shelfLifeUnit" aria-label="Shelf life unit"><option value="months">Months</option><option value="years">Years</option></select></div></div>
+                <div id="expiryDateField"><label for="expiryDate">Expiry Date</label><input type="date" id="expiryDate" required></div>
+                <div><label id="quantityLabel" for="quantity">Quantity</label><input type="number" id="quantity" min="1" step="1" placeholder="0" required></div>
+                <div class="pharmacist-field"><label for="pricePerStrip">Price per strip (₹)</label><input type="number" id="pricePerStrip" min="0" step="0.01" placeholder="0.00" inputmode="decimal"><small class="field-hint">Total stock value: <strong id="formStockValue">₹0.00</strong></small></div>
+                <div class="pharmacist-field form-value-preview"><span>Estimated potential loss</span><strong id="formWasteValue">₹0.00</strong></div>
+                <div id="notesField" class="public-field"><label for="medicineNotes">Notes (optional)</label><input type="text" id="medicineNotes" maxlength="240" placeholder="e.g. Take after meals"></div>
+            </div>
+            <p id="medicineFormMessage" class="form-message" role="alert"></p>
+            <button id="addMedicine" class="primary-button" type="submit">Save Medicine</button>
+        </form>
+    </dialog>
     <script>
         // For Vercel deployment, set this to your deployed backend URL, for example:
         // window.MEDICINE_API_BASE_URL = "https://your-backend-url.onrender.com";
